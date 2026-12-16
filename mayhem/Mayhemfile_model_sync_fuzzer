@@ -1,0 +1,11 @@
+project: savantenvs/LiteRT-LM
+target: model_sync_fuzzer
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/model_sync_fuzzer/testsuite
+
+cmds:
+  - cmd: /mayhem/model_sync_fuzzer
+    libfuzzer: true
+    timeout: 5

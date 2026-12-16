@@ -1,0 +1,11 @@
+project: savantenvs/LiteRT-LM
+target: tool_call_fc_fuzzer
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/tool_call_fc_fuzzer/testsuite
+
+cmds:
+  - cmd: /mayhem/tool_call_fc_fuzzer
+    libfuzzer: true
+    timeout: 5

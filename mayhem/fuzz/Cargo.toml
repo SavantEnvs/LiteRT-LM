@@ -1,0 +1,44 @@
+# cargo-fuzz crate for LiteRT-LM's Rust tool-call parsers (model output -> tool calls). They are the
+# standalone crates under cmake/rust/, the same ones upstream's CMake build links through cxx; the
+# C++ side (runtime/components/tool_use/*_parser_utils.cc) hands them the model's text as a rust::Str.
+[package]
+name = "litert_lm_mayhem_fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+# The image's nightly (rustc 1.92-nightly); with resolver 3, cargo picks crate versions that build on it.
+rust-version = "1.90"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+json_parser = { path = "../../cmake/rust/json_parser" }
+python_parser = { path = "../../cmake/rust/python_parser" }
+fc_parser = { path = "../../cmake/rust/fc_parser" }
+
+# Not part of the repo-root Cargo.toml package.
+[workspace]
+resolver = "3"
+
+[[bin]]
+name = "tool_call_json_fuzzer"
+path = "fuzz_targets/tool_call_json_fuzzer.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "tool_call_python_fuzzer"
+path = "fuzz_targets/tool_call_python_fuzzer.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "tool_call_fc_fuzzer"
+path = "fuzz_targets/tool_call_fc_fuzzer.rs"
+test = false
+doc = false
+bench = false

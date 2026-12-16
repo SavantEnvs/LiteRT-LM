@@ -1,0 +1,11 @@
+project: savantenvs/LiteRT-LM
+target: litertlm_section_info_fuzzer
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/litertlm_section_info_fuzzer/testsuite
+
+cmds:
+  - cmd: /mayhem/litertlm_section_info_fuzzer
+    libfuzzer: true
+    timeout: 5

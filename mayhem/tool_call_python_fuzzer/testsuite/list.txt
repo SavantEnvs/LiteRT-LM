@@ -1,0 +1,1 @@
+[get_weather(city="Paris", days=[1, 2.5], opts={"metric": True, "x": None}), other()]

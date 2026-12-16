@@ -1,0 +1,1 @@
+[{"name":"get_weather","arguments":{"city":"Paris","days":[1,2],"metric":true,"x":null}}]
